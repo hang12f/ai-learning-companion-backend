@@ -1,0 +1,15 @@
+spring:
+  mail:
+    host: smtp.qq.com        # QQ邮箱SMTP地址
+    username: 2367159408@qq.com # 发件人邮箱
+    password: hdkgwlwjgtwpeade   # 邮箱授权码（不是登录密码，需在QQ邮箱中获取）
+    default-encoding: UTF-8
+    port: 465                       # QQ 邮箱 SSL 端口（固定为 465，非 587/25）
+    properties:
+        mail:
+          smtp:
+            ssl:
+              enable: true            # 启用 SSL 安全连接（必须开启）
+            socketFactory:
+              class: javax.net.ssl.SSLSocketFactory  # SSL  socket 工厂类（固定）
+              port: 465               # 与上面的 port 一致

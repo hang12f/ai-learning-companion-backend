@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.aistudy.mapper.UserProfileMapper">
+    
+    <resultMap type="UserProfile" id="UserProfileResult">
+        <result property="userId"    column="user_id"    />
+        <result property="grade"    column="grade"    />
+        <result property="major"    column="major"    />
+        <result property="school"    column="school"    />
+        <result property="location"    column="location"    />
+        <result property="learningGoals"    column="learning_goals"    />
+        <result property="learningPreferences"    column="learning_preferences"    />
+        <result property="dailyStudyHours"    column="daily_study_hours"    />
+        <result property="studyIntensity"    column="study_intensity"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectUserProfileVo">
+        select user_id, grade, major, school, location, learning_goals, learning_preferences, daily_study_hours, study_intensity, create_time, update_time from user_profile
+    </sql>
+
+    <select id="selectUserProfileList" parameterType="UserProfile" resultMap="UserProfileResult">
+        <include refid="selectUserProfileVo"/>
+        <where>  
+            <if test="grade != null  and grade != ''"> and grade like concat('%', #{grade}, '%')</if>
+            <if test="major != null  and major != ''"> and major like concat('%', #{major}, '%')</if>
+            <if test="school != null  and school != ''"> and school like concat('%', #{school}, '%')</if>
+            <if test="location != null  and location != ''"> and location like concat('%', #{location}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectUserProfileByUserId" parameterType="Long" resultMap="UserProfileResult">
+        <include refid="selectUserProfileVo"/>
+        where user_id = #{userId}
+    </select>
+        
+    <insert id="insertUserProfile" parameterType="UserProfile">
+        insert into user_profile
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="grade != null">grade,</if>
+            <if test="major != null">major,</if>
+            <if test="school != null">school,</if>
+            <if test="location != null">location,</if>
+            <if test="learningGoals != null">learning_goals,</if>
+            <if test="learningPreferences != null">learning_preferences,</if>
+            <if test="dailyStudyHours != null">daily_study_hours,</if>
+            <if test="studyIntensity != null">study_intensity,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="grade != null">#{grade},</if>
+            <if test="major != null">#{major},</if>
+            <if test="school != null">#{school},</if>
+            <if test="location != null">#{location},</if>
+            <if test="learningGoals != null">#{learningGoals},</if>
+            <if test="learningPreferences != null">#{learningPreferences},</if>
+            <if test="dailyStudyHours != null">#{dailyStudyHours},</if>
+            <if test="studyIntensity != null">#{studyIntensity},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUserProfile" parameterType="UserProfile">
+        update user_profile
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="grade != null">grade = #{grade},</if>
+            <if test="major != null">major = #{major},</if>
+            <if test="school != null">school = #{school},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="learningGoals != null">learning_goals = #{learningGoals},</if>
+            <if test="learningPreferences != null">learning_preferences = #{learningPreferences},</if>
+            <if test="dailyStudyHours != null">daily_study_hours = #{dailyStudyHours},</if>
+            <if test="studyIntensity != null">study_intensity = #{studyIntensity},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteUserProfileByUserId" parameterType="Long">
+        delete from user_profile where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteUserProfileByUserIds" parameterType="String">
+        delete from user_profile where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+
+</mapper>
